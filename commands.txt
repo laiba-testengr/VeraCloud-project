@@ -1,0 +1,15 @@
+1. Ran queries to find invalid statuses:
+   SELECT * FROM orders WHERE status NOT IN ('created', 'paid', 'cancelled');
+
+2. Ran queries to find negative or NULL amounts:
+   SELECT * FROM orders WHERE amount < 0 OR amount IS NULL;
+
+3. Ran queries to find orphan user_ids:
+   SELECT o.* FROM orders o LEFT JOIN users u ON o.user_id = u.id WHERE o.user_id IS NULL OR u.id IS NULL;
+
+4. Ran queries to find duplicate/missing emails:
+   SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1 OR email IS NULL;
+
+5. Checked the `api_samples.json` file for API response.
+6. Correlated log entries with issues:
+   - Checked the logs for `user_id_not_found`, `validate_status`, `amount_mismatch`, and `extra_field` warnings.
